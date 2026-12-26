@@ -14,7 +14,7 @@
 // @run-at      document-end
 // @require     https://cdn.jsdelivr.net/npm/xy-ui@1.10.7/+esm
 // @require     https://cdn.jsdelivr.net/gh/xinggsf/extFilter@master/lib/hls.min.js?t=23
-// @require     https://cdn.jsdelivr.net/npm/artplayer/dist/artplayer.js
+// @require     https://cdn.jsdelivr.net/npm/artplayer/dist/artplayer.js?t=2
 // @version     5.3
 // @author      liuser, modify by ray
 // @description 想看就看
@@ -23,6 +23,7 @@
 
 /* https://ghproxy.net/https://raw.github.com/xinggsf/extFilter/master/lib/hls.min.js  https://artplayer.org/uncompiled/artplayer-plugin-hls-control/index.js
 
+v5.3 手机上脚本真难调试。CSS适配手机浏览器UI；M3U8去广告；更新失效的播放源：神马、量子、暴风
 v5.2 hls.js库去广告效率提升30%；修正手机页面的不适配，包括PC下访问手机页面的情形
 v5.0 修正artplayer v5.3下不能显示前进后退按钮；更新、新增多个视频资源接口
 ver4.6 修正下载DPL文件的BUG；更新神马源；在hls.js库中加入去广告功能
@@ -362,7 +363,7 @@ ver3.3 过滤掉量子云的电影解说；新增暴风源、快帆源、索尼�
 	function initArt(url) {
 		art = new Artplayer({
 			container: ".artplayer-app",
-			theme: 'green',
+			theme: '#394',
 			url, pip: !isMobile,
 			fullscreen: true,
 			fullscreenWeb: !isMobile,
@@ -446,9 +447,6 @@ xy-button {
 	grid-template-columns: calc(100vw - 25em) 25em;
 	grid-gap: 0;
 }
-.artplayer-app {
-	min-height: 200px;
-}
 .series-select-space {
 	overflow-y: auto;
 	display: flex;
@@ -471,7 +469,7 @@ xy-button {
 		height: auto;
 	}
 	.artplayer-app {
-		height: 77vw;
+		height: 50%;
 	}
 }
 
