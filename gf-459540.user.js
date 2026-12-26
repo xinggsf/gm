@@ -269,9 +269,11 @@ ver3.3 过滤掉量子云的电影解说；新增暴风源、快帆源、索尼�
 				art.destroy();
 				e.remove();
 				document.body.style.overflow = 'auto';
+				$('.page').hidden = !1;
 				if (!isWeb) $('#TalionNav').hidden = $('.talion-nav-footer').hidden = !1;
 			};
 			document.body.style.overflow = 'hidden';
+			$('.page').hidden = true;
 			if (!isWeb) $('#TalionNav').hidden = $('.talion-nav-footer').hidden = true;
 			q(".next-series").onclick = function() {
 				q('.play + xy-button')?.click();
@@ -469,7 +471,7 @@ xy-button {
 		height: auto;
 	}
 	.artplayer-app {
-		height: 50%;
+		height: 288px;
 	}
 }
 
@@ -483,7 +485,7 @@ xy-button {
 		height: 4em;
 	}
 	.artplayer-app {
-		height: calc(100vh - 5.6em);
+		height: calc(100% - 6em);
 	}
 }`
 	);
