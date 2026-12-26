@@ -13,9 +13,9 @@
 // @connect     *
 // @run-at      document-end
 // @require     https://cdn.jsdelivr.net/npm/xy-ui@1.10.7/+esm
-// @require     https://cdn.jsdelivr.net/gh/xinggsf/extFilter@master/lib/hls.min.js?t=21
+// @require     https://cdn.jsdelivr.net/gh/xinggsf/extFilter@master/lib/hls.min.js?t=23
 // @require     https://cdn.jsdelivr.net/npm/artplayer/dist/artplayer.js
-// @version     5.2
+// @version     5.3
 // @author      liuser, modify by ray
 // @description 想看就看
 // @license     MIT
@@ -66,15 +66,16 @@ ver3.3 过滤掉量子云的电影解说；新增暴风源、快帆源、索尼�
 	const searchSource = [
 		//以下域名多数被污染！！必须修改hosts文件： 23.225.147.243 api.ffzyapi.com
 		{ name: "非凡云", searchUrl: "http://api.ffzyapi.com/api.php/provide/vod/" }, // ffzy5.tv
-		{ name: "量子云", searchUrl: "https://cj.lziapi.com/api.php/provide/vod/" },
-		{ name: "神马云", searchUrl: "https://api.yzzy-api.com/inc/apijson.php" },
-		{ name: "暴风云", searchUrl: "https://bfzyapi.com/api.php/provide/vod/"},
+		{ name: "量子云", searchUrl: "https://lzzyapi.com/api.php/provide/vod/from/lzm3u8/" },
+		{ name: "神马云", searchUrl: "https://api.yyzy-tv.vip/inc/apijson.php" },
+		// https://bfzyapi.com/api.php/provide/vod/
+		{ name: "暴风云", searchUrl: "https://apibfzy.com/api.php/provide/vod/"},
 		// { name: "木耳云", searchUrl: "https://www.heimuer.tv/api.php/provide/vod/"},
-		{ name: "如意云", searchUrl: "https://cj.rycjapi.com/api.php/provide/vod/"},
+		// { name: "如意云", searchUrl: "https://cj.rycjapi.com/api.php/provide/vod/"},
 		{ name: "魔都云", searchUrl: "https://caiji.moduapi.cc/api.php/provide/vod/"},
 		{ name: "红牛云", searchUrl: "https://www.hongniuzy3.com/api.php/provide/vod/"},
-		{ name: "茅台云", searchUrl: "https://caiji.maotaizy.cc/api.php/provide/vod/at/josn/"},
-		// { name: "豪华云", searchUrl: "https://hhzyapi.com/api.php/provide/vod/"},
+		// { name: "茅台云", searchUrl: "https://caiji.maotaizy.cc/api.php/provide/vod/at/josn/"},
+		{ name: "豪华云", searchUrl: "https://hhzyapi.com/api.php/provide/vod/"},
 		// { name: "极速云", searchUrl: "https://8.218.111.47/api.php/provide/vod/"},
 		{ name: "光速云", searchUrl: "https://api.guangsuapi.com/api.php/provide/vod/"},
 		// { name: "淘片云", searchUrl: "https://taopianapi.com/cjapi/mc/vod/json/m3u8.html"},
@@ -88,11 +89,8 @@ ver3.3 过滤掉量子云的电影解说；新增暴风源、快帆源、索尼�
 		// { name: "闪电云", searchUrl: "https://sdzyapi.com/api.php/provide/vod/"},//不太好，格式经常有错
 		// { name: "百度云", searchUrl: "https://api.apibdzy.com/api.php/provide/vod/" },
 		{ name: "金鹰云", searchUrl: "https://jyzyapi.com/provide/vod/from/jinyingm3u8/at/json"},
-		// { name: "酷点云", searchUrl: "https://kudian10.com/api.php/provide/vod/" },
-		{ name: "卧龙云", searchUrl: "https://collect.wolongzyw.com/api.php/provide/vod/"}, //非常恶心的广告
-		// { name: "ck云", searchUrl: "https://ckzy.me/api.php/provide/vod/" },
 		// { name: "海外看", searchUrl: "http://api.haiwaikan.com/v1/vod/" }, // 说是屏蔽了所有中国的IP，所以如果你有外国的ip可能比较好
-		{ name:"无尽云", searchUrl:"https://api.wujinapi.me/api.php/provide/vod/" }
+		{ name:"无尽云", searchUrl: "https://api.wujinapi.me/api.php/provide/vod/" }
 	];
 
 	//处理搜索到的结果:从返回结果中找到对应片子
@@ -141,7 +139,7 @@ ver3.3 过滤掉量子云的电影解说；新增暴风源、快帆源、索尼�
 			$(isWeb ? "h1" : ".sub-original-title"));
 		e.nextSibling.onclick = function() {
 			const s = prompt(
-				'纠正片名和年份，二者用 | 号隔开。可以只输入片名，如片名有上下集~试着删掉空格及其后的字',
+				'重设片名和年份，二者用 | 号隔开。可以只输入片名，如片名有上下集~试着删掉空格及其后的字',
 				`${vName}|${videoYear}`);
 			if (s) {
 				([vName, videoYear = videoYear] = s.split('|'));
@@ -228,7 +226,7 @@ ver3.3 过滤掉量子云的电影解说；新增暴风源、快帆源、索尼�
 		constructor(playList) {
 			const e = html2DOM(
 			`<div class="liu-playContainer">
-				<a class="liu-closePlayer">关闭界面</a>
+				<a class="liu-closePlayer" title="关闭界面">X</a>
 				<div class="sourceButtonList"></div>
 				<div class="playSpace" style="width:100%">
 					<div class="artplayer-app"></div>
@@ -297,7 +295,7 @@ ver3.3 过滤掉量子云的电影解说；新增暴风源、快帆源、索尼�
 			name: "forward",
 			html: art.icons.forward,
 			position: "left",
-			tooltip: "三键快进",
+			tooltip: "三键快进，双击为下一集",
 			mounted(el) {
 				art.proxy(art.template.$controls,['contextmenu','mousedown','dblclick'],preventEvent);
 				art.controls.playAndPause.after(el);
@@ -365,9 +363,9 @@ ver3.3 过滤掉量子云的电影解说；新增暴风源、快帆源、索尼�
 		art = new Artplayer({
 			container: ".artplayer-app",
 			theme: 'green',
-			url, pip: true,
+			url, pip: !isMobile,
 			fullscreen: true,
-			fullscreenWeb: true,
+			fullscreenWeb: !isMobile,
 			screenshot: true,
 			hotkey: true,
 			airplay: true,
@@ -378,16 +376,20 @@ ver3.3 过滤掉量子云的电影解说；新增暴风源、快帆源、索尼�
 		art.once("ready", () => {
 			art.video.playbackRate = +localStorage.mvPlayRate || 1;
 		});
+		art.proxy(art.controls.forward, 'dblclick', ev => {
+			$('.play + xy-button')?.click();
+		});
 	}
 
 	GM_addStyle(
 `.liu-playContainer {
+	left: 0;
+	top: 0;
 	width:100%;
 	height:100%;
 	background-color:#222;
 	position:fixed;
-	top:0;
-	z-index:11;
+	z-index:999999;
 }
 
 .liu-closePlayer {
@@ -437,13 +439,15 @@ xy-button {
 	height:1.5em;
 	cursor:pointer;
 }
-
 .playSpace {
 	display: grid;
 	height: calc(100vh - 3em);
 	grid-template-rows: 1fr;
 	grid-template-columns: calc(100vw - 25em) 25em;
 	grid-gap: 0;
+}
+.artplayer-app {
+	min-height: 200px;
 }
 .series-select-space {
 	overflow-y: auto;
@@ -461,10 +465,27 @@ xy-button {
 .series-select-space xy-button {
 	color:#aaa;
 }
-@media screen and (max-width: 1025px) {
-	.playSpace{
+/* 竖屏 */
+@media screen and (orientation: portrait) {
+	.series-select-space {
+		height: auto;
+	}
+	.artplayer-app {
+		height: 77vw;
+	}
+}
+
+@media screen and (max-width: 900px) {
+	.playSpace {
 		grid-template-rows: 1fr 1fr;
 		grid-template-columns:1fr;
+	}
+
+	.series-select-space {
+		height: 4em;
+	}
+	.artplayer-app {
+		height: calc(100vh - 5.6em);
 	}
 }`
 	);
