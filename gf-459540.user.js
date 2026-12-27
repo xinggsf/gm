@@ -246,6 +246,7 @@ ver3.3 过滤掉量子云的电影解说；新增暴风源、快帆源、索尼�
 				alert(`不要相信视频中的广告！！
 				解决影视卡顿：快进几秒；
 				或切换影视源~点击之前选择的影视源，会保留播放进度和选集
+
 				快进、快退二按钮~鼠标三键可用，双击快进播放下一集
 				缓存按钮可设定视频缓存大小，当网速低或不稳定时可加大缓存
 				可灵活设定片名，找到任何你想要找到的东东！！
@@ -271,6 +272,7 @@ ver3.3 过滤掉量子云的电影解说；新增暴风源、快帆源、索尼�
 				await sleep(900);
 				URL.revokeObjectURL(this.href);
 			};
+			// 关闭按钮~返回豆瓣页面
 			e.children[0].onclick = function() {
 				art.destroy();
 				e.remove();
@@ -430,7 +432,6 @@ ver3.3 过滤掉量子云的电影解说；新增暴风源、快帆源、索尼�
 
 .liu-btn:hover:after {
 	transform: skewX(-45deg) scale(1, 1);
-	-webkit-transition: all 0.5s;
 	transition: all 0.5s;
 }
 .liu-btn:hover {
@@ -441,8 +442,6 @@ ver3.3 过滤掉量子云的电影解说；新增暴风源、快帆源、索尼�
 	background: white;
 	position: absolute;
 	z-index: -1;
-	left: -20%;
-	right: -20%;
 	top: 0;
 	bottom: 0;
 	transform: skewX(-45deg) scale(0, 1);
@@ -477,9 +476,9 @@ xy-button {
 	color:#aaa;
 }
 /* 竖屏 portrait; 横屏 landscope */
-@media screen and (orientation: portrait) {
+@media (orientation: portrait) {
 	.playSpace {
-		grid-template-rows: 288px auto;
+		grid-template-rows: 51% auto;
 		grid-template-columns:1fr;
 	}
 }
