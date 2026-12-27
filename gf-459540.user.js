@@ -478,7 +478,7 @@ xy-button {
 /* 竖屏 portrait; 横屏 landscope */
 @media (orientation: portrait) {
 	.playSpace {
-		height: calc(100vh - 4em);
+		height: calc(100vh - 5em);
 		grid-template-rows: 58% auto;
 		grid-template-columns:1fr;
 	}
