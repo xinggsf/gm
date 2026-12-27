@@ -13,7 +13,7 @@
 // @connect     *
 // @run-at      document-end
 // @require     https://cdn.jsdelivr.net/npm/xy-ui@1.10.7/+esm
-// @require     https://cdn.jsdelivr.net/gh/xinggsf/extFilter@master/lib/hls.min.js?t=23
+// @require     https://cdn.jsdelivr.net/gh/xinggsf/extFilter@master/lib/hls.min.js?t=24
 // @require     https://cdn.jsdelivr.net/npm/artplayer/dist/artplayer.js?t=2
 // @version     5.3
 // @author      liuser, modify by ray
@@ -227,24 +227,30 @@ ver3.3 过滤掉量子云的电影解说；新增暴风源、快帆源、索尼�
 		constructor(playList) {
 			const e = html2DOM(
 			`<div class="liu-playContainer">
-				<a class="liu-closePlayer" title="关闭界面">X</a>
+				<a class="liu-closePlayer">关闭</a>
 				<div class="sourceButtonList"></div>
 				<div class="playSpace" style="width:100%">
 					<div class="artplayer-app"></div>
 					<div class="series-select-space"></div>
 				</div>
 				<div>
-					<span style="display:inline-block;color:#aaa">不要相信视频中的广告！！解决影视卡顿：快进几秒；或切换影视源，可点击之前选择的影视源</span>
-					<div style="float:right;color:#4aa150;">
-						<!-- <a target="_blank" title="提示不安全，请允许浏览器继续访问" href="https://taopianapi.com/cjapi/mc/vod/json/m3u8.html">解决淘片云不能访问　</a> -->
-						<a class="next-series">下一集　</a>
-						<a class="pot-playList" title="下载DPL文件">PotPlayer播放列表　</a>
-						<a class="cacheSize" title="设定视频缓存大小">⚙ 缓存　</a>
-						<a target="_blank" title="微信打赏" href="https://cdn.jsdelivr.net/gh/xinggsf/extFilter@master/vx.png">请我喝杯☕</a>
-					</div>
+					<a class="cacheSize" title="设定视频缓存大小">⚙ 缓存　</a>
+					<a target="_blank" title="微信打赏" href="https://cdn.jsdelivr.net/gh/xinggsf/extFilter@master/vx.png">请我喝杯☕</a>
+					<a class="next-series">下一集　</a>
+					<a class="pot-playList" title="下载DPL文件">PotPlayer播放列表　</a>
+					<a class="help-doc">高能预警、Tooltip</a>
 				</div>
 			</div>`, document.body);
 			const q = e.querySelector.bind(e);
+			q(".help-doc").onclick = function() {
+				alert(`不要相信视频中的广告！！
+				解决影视卡顿：快进几秒；
+				或切换影视源~点击之前选择的影视源，会保留播放进度和选集
+				快进、快退二按钮~鼠标三键可用，双击快进播放下一集
+				缓存按钮可设定视频缓存大小，当网速低或不稳定时可加大缓存
+				可灵活设定片名，找到任何你想要找到的东东！！
+				`.replace(/\t+/g,''));
+			};
 			q(".cacheSize").onclick = function() {
 				const n = +prompt('请输入视频缓存区大小，区间：15 － 800整数秒',''+ buffSize);
 				if (n > 14 && n < 801) GM_setValue('buffSize', n|0);
@@ -269,12 +275,11 @@ ver3.3 过滤掉量子云的电影解说；新增暴风源、快帆源、索尼�
 				art.destroy();
 				e.remove();
 				document.body.style.overflow = 'auto';
-				$('.page').hidden = !1;
-				if (!isWeb) $('#TalionNav').hidden = $('.talion-nav-footer').hidden = !1;
+				// 手机页面：网址m.开头
+				if (!isWeb) $('.page').hidden = $('#TalionNav').hidden = $('.talion-nav-footer').hidden = !1;
 			};
 			document.body.style.overflow = 'hidden';
-			$('.page').hidden = true;
-			if (!isWeb) $('#TalionNav').hidden = $('.talion-nav-footer').hidden = true;
+			if (!isWeb) $('.page').hidden = $('#TalionNav').hidden = $('.talion-nav-footer').hidden = true;
 			q(".next-series").onclick = function() {
 				q('.play + xy-button')?.click();
 			};
@@ -444,7 +449,7 @@ xy-button {
 }
 .playSpace {
 	display: grid;
-	height: calc(100vh - 3em);
+	height: calc(100vh - 4em);
 	grid-template-rows: 1fr;
 	grid-template-columns: calc(100vw - 25em) 25em;
 	grid-gap: 0;
@@ -465,28 +470,13 @@ xy-button {
 .series-select-space xy-button {
 	color:#aaa;
 }
-/* 竖屏 */
+/* 竖屏 portrait; 横屏 landscope */
 @media screen and (orientation: portrait) {
-	.series-select-space {
-		height: auto;
-	}
-	.artplayer-app {
-		height: 288px;
-	}
-}
-
-@media screen and (max-width: 900px) {
 	.playSpace {
-		grid-template-rows: 1fr 1fr;
+		grid-template-rows: 288px auto;
 		grid-template-columns:1fr;
 	}
-
-	.series-select-space {
-		height: 4em;
-	}
-	.artplayer-app {
-		height: calc(100% - 6em);
-	}
+}
 }`
 	);
 
