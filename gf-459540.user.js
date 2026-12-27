@@ -399,6 +399,12 @@ ver3.3 过滤掉量子云的电影解说；新增暴风源、快帆源、索尼�
 	position:fixed;
 	z-index:999999;
 }
+.liu-playContainer a {
+	cursor: pointer;
+}
+.liu-playContainer a:hover {
+	color: #911;
+}
 
 .liu-closePlayer {
 	float:right;
