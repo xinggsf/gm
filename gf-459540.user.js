@@ -13,7 +13,7 @@
 // @connect     *
 // @run-at      document-end
 // @require     https://cdn.jsdelivr.net/npm/xy-ui@1.10.7/+esm
-// @require     https://cdn.jsdelivr.net/gh/xinggsf/extFilter@master/lib/hls.min.js?t=24
+// @require     https://cdn.jsdelivr.net/gh/xinggsf/extFilter@master/lib/hls.min.js?t=25
 // @require     https://cdn.jsdelivr.net/npm/artplayer/dist/artplayer.js?t=2
 // @version     5.3
 // @author      liuser, modify by ray
@@ -399,13 +399,13 @@ ver3.3 过滤掉量子云的电影解说；新增暴风源、快帆源、索尼�
 	height:100%;
 	background-color:#222;
 	position:fixed;
-	z-index:999999;
+	z-index:9999999;
 }
 .liu-playContainer a {
 	cursor: pointer;
 }
 .liu-playContainer a:hover {
-	color: #911;
+	color: #511;
 }
 
 .liu-closePlayer {
