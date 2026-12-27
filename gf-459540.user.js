@@ -233,7 +233,7 @@ ver3.3 过滤掉量子云的电影解说；新增暴风源、快帆源、索尼�
 					<div class="artplayer-app"></div>
 					<div class="series-select-space"></div>
 				</div>
-				<div>
+				<div style="bottom:0;height:1.2em;">
 					<a class="cacheSize" title="设定视频缓存大小">⚙ 缓存　</a>
 					<a target="_blank" title="微信打赏" href="https://cdn.jsdelivr.net/gh/xinggsf/extFilter@master/vx.png">请我喝杯☕</a>
 					<a class="next-series">下一集　</a>
@@ -454,7 +454,7 @@ xy-button {
 }
 .playSpace {
 	display: grid;
-	height: calc(100vh - 4em);
+	height: calc(100vh - 3.3em);
 	grid-template-rows: 1fr;
 	grid-template-columns: calc(100vw - 25em) 25em;
 	grid-gap: 0;
@@ -478,7 +478,8 @@ xy-button {
 /* 竖屏 portrait; 横屏 landscope */
 @media (orientation: portrait) {
 	.playSpace {
-		grid-template-rows: 51% auto;
+		height: calc(100vh - 4em);
+		grid-template-rows: 58% auto;
 		grid-template-columns:1fr;
 	}
 }
