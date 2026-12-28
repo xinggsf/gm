@@ -225,6 +225,8 @@ ver3.3 过滤掉量子云的电影解说；新增暴风源、快帆源、索尼�
 
 	class UI {
 		constructor(playList) {
+			// const els = $$('body > :visible');
+			const els = [...document.body.children].filter(e => e.offsetWidth && e.offsetHeight);
 			const e = html2DOM(
 			`<div class="liu-playContainer">
 				<a class="liu-closePlayer">关闭</a>
@@ -278,10 +280,10 @@ ver3.3 过滤掉量子云的电影解说；新增暴风源、快帆源、索尼�
 				e.remove();
 				document.body.style.overflow = 'auto';
 				// 手机页面：网址m.开头
-				if (!isWeb) $('.page').hidden = $('#TalionNav').hidden = $('.talion-nav-footer').hidden = !1;
+				if (!isWeb) for (const x of els) x.hidden = !1;
 			};
+			if (!isWeb) for (const x of els) x.hidden = true;
 			document.body.style.overflow = 'hidden';
-			if (!isWeb) $('.page').hidden = $('#TalionNav').hidden = $('.talion-nav-footer').hidden = true;
 			q(".next-series").onclick = function() {
 				q('.play + xy-button')?.click();
 			};
@@ -479,7 +481,7 @@ xy-button {
 @media (orientation: portrait) {
 	.playSpace {
 		height: calc(100vh - 5em);
-		grid-template-rows: 58% auto;
+		grid-template-rows: 88vw auto;
 		grid-template-columns:1fr;
 	}
 }
