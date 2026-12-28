@@ -458,7 +458,7 @@ xy-button {
 	display: grid;
 	height: calc(100vh - 3.3em);
 	grid-template-rows: 1fr;
-	grid-template-columns: calc(100vw - 25em) 25em;
+	grid-template-columns: 1fr 25em;
 	grid-gap: 0;
 }
 .series-select-space {
@@ -481,7 +481,7 @@ xy-button {
 @media (orientation: portrait) {
 	.playSpace {
 		height: calc(100vh - 5em);
-		grid-template-rows: 88vw auto;
+		grid-template-rows: 88vw 1fr;
 		grid-template-columns:1fr;
 	}
 }
