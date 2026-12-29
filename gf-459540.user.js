@@ -13,7 +13,7 @@
 // @connect     *
 // @run-at      document-end
 // @require     https://cdn.jsdelivr.net/npm/xy-ui@1.10.7/+esm
-// @require     https://cdn.jsdelivr.net/gh/xinggsf/extFilter@master/lib/hls.min.js?t=25
+// @require     https://cdn.jsdelivr.net/gh/xinggsf/extFilter@master/lib/hls.min.js?t=26
 // @require     https://cdn.jsdelivr.net/npm/artplayer/dist/artplayer.js?t=2
 // @version     5.3
 // @author      liuser, modify by ray
@@ -21,9 +21,10 @@
 // @license     MIT
 // ==/UserScript==
 
-/* https://ghproxy.net/https://raw.github.com/xinggsf/extFilter/master/lib/hls.min.js  https://artplayer.org/uncompiled/artplayer-plugin-hls-control/index.js
+/* https://cdn.gh-proxy.org/https://raw.github.com/xinggsf/extFilter/master/lib/hls.min.js  https://artplayer.org/uncompiled/artplayer-plugin-hls-control/index.js
 
-v5.3 手机上脚本真难调试。CSS适配手机浏览器UI；M3U8去广告；更新失效的播放源：神马、量子、暴风
+手机上脚本真难调试, X浏览器真是良心~8M的安装后体积（可直接安装本脚本），让我想起了世界之窗3。
+v5.3 CSS适配手机浏览器UI；M3U8去广告；更新失效的播放源：神马、量子、暴风
 v5.2 hls.js库去广告效率提升30%；修正手机页面的不适配，包括PC下访问手机页面的情形
 v5.0 修正artplayer v5.3下不能显示前进后退按钮；更新、新增多个视频资源接口
 ver4.6 修正下载DPL文件的BUG；更新神马源；在hls.js库中加入去广告功能
@@ -246,12 +247,11 @@ ver3.3 过滤掉量子云的电影解说；新增暴风源、快帆源、索尼�
 			</div>`, document.body);
 			const q = e.querySelector.bind(e);
 			q(".help-doc").onclick = function() {
-				alert(`不要相信视频中的广告！！
+				alert(`不要相信视频中的广告！！\n
 				解决影视卡顿：快进几秒；
-				或切换影视源~点击之前选择的影视源，会保留播放进度和选集
-
-				快进、快退二按钮~鼠标三键可用，双击快进播放下一集
-				缓存按钮可设定视频缓存大小，当网速低或不稳定时可加大缓存
+				或切换影视源~点击之前选择的影视源，会保留播放进度和选集\n
+				快进、快退二按钮~鼠标三键可用，双击快进播放下一集\n
+				缓存按钮可设定视频缓存大小，当网速低或不稳定时可加大缓存\n
 				可灵活设定片名，找到任何你想要找到的东东！！
 				`.replace(/\t+/g,''));
 			};
@@ -488,11 +488,10 @@ xy-button {
 }
 
 .art-progress-loaded {
-	background-color: #531 !important;
+	background-color: #531!important;
 }
 .art-progress {
 	opacity: 1;
-}
 }`
 	);
 
