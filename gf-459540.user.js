@@ -225,8 +225,9 @@ ver3.3 过滤掉量子云的电影解说；新增暴风源、快帆源、索尼�
 
 	class UI {
 		constructor(playList) {
-			// const els = $$('body > :visible');
+			// :visible 只能用于jQuery。 const els = $$('body > :visible');
 			const els = [...document.body.children].filter(e => e.offsetWidth && e.offsetHeight);
+			els.push($('#TalionNav'));
 			const e = html2DOM(
 			`<div class="liu-playContainer">
 				<a class="liu-closePlayer">关闭</a>
@@ -484,6 +485,13 @@ xy-button {
 		grid-template-rows: 88vw 1fr;
 		grid-template-columns:1fr;
 	}
+}
+
+.art-progress-loaded {
+	background-color: #531 !important;
+}
+.art-progress {
+	opacity: 1;
 }
 }`
 	);
