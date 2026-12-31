@@ -491,7 +491,8 @@ xy-button {
 	background-color: #531!important;
 }
 .art-progress {
-	opacity: 1;
+	background-color: #001!important;
+	z-index:11!important;
 }`
 	);
 
