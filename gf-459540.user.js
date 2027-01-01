@@ -13,9 +13,9 @@
 // @connect     *
 // @run-at      document-end
 // @require     https://cdn.jsdelivr.net/npm/xy-ui@1.10.7/+esm
-// @require     https://cdn.jsdelivr.net/gh/xinggsf/extFilter@master/lib/hls.min.js?t=26
+// @require     https://cdn.jsdelivr.net/gh/xinggsf/extFilter@master/lib/hls.min.js?t=27
 // @require     https://cdn.jsdelivr.net/npm/artplayer/dist/artplayer.js?t=2
-// @version     5.3
+// @version     5.4
 // @author      liuser, modify by ray
 // @description 想看就看
 // @license     MIT
@@ -23,7 +23,7 @@
 
 /* https://cdn.gh-proxy.org/https://raw.github.com/xinggsf/extFilter/master/lib/hls.min.js  https://artplayer.org/uncompiled/artplayer-plugin-hls-control/index.js
 
-手机上脚本真难调试, X浏览器真是良心~8M的安装后体积（可直接安装本脚本），让我想起了世界之窗3。
+手机上脚本真难调试, X浏览器（可直接安装本脚本）真是良心~安装后体积8M，让我想起了世界之窗3。
 v5.3 CSS适配手机浏览器UI；M3U8去广告；更新失效的播放源：神马、量子、暴风
 v5.2 hls.js库去广告效率提升30%；修正手机页面的不适配，包括PC下访问手机页面的情形
 v5.0 修正artplayer v5.3下不能显示前进后退按钮；更新、新增多个视频资源接口
@@ -485,14 +485,6 @@ xy-button {
 		grid-template-rows: 88vw 1fr;
 		grid-template-columns:1fr;
 	}
-}
-
-.art-progress-loaded {
-	background-color: #531!important;
-}
-.art-progress {
-	background-color: #001!important;
-	z-index:11!important;
 }`
 	);
 
